@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-011206-C97D-CographDistanceMultiplicityEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite connected cograph $G$, let $D(G)$ be the ordinary shortest-path distance matrix and let $m_G(\\lambda)=\\dim_{\\mathbb R}\\ker(D(G)-\\lambda I)$. The Dilworth number $\\nabla(G)$ is the minimum number of chains covering $V(G)$ in the vicinal preorder $u\\preceq v$ if and only if $N_G(u)\\subseteq N_G[v]$, where $N_G(u)$ and $N_G[v]$ are the open and closed neighborhoods.\n\nLou and Lin’s bound, stated as Theorem 6.4 in the survey, is $m_G(\\lambda)\\le\\nabla(G)$ for distance eigenvalues $\\lambda\\notin\\{-1,-2\\}$. Characterize the connected cographs for which equality holds at some such eigenvalue, and give an explicit infinite family of pairwise nonisomorphic connected cographs attaining the bound.",
+          "title": "Manna–Mandal–Tura Open Problem 14.2(ii) on equality in the cograph distance multiplicity bound",
+          "value": "The equality case identifies when the vicinal chain cover bound is sharp for the ordinary distance spectrum. An explicit family exhibits sharpness at arbitrarily large orders."
+        },
+        "zh": {
+          "statement": "对有限连通余图 $G$，令 $D(G)$ 为普通最短路距离矩阵，令 $m_G(\\lambda)=\\dim_{\\mathbb R}\\ker(D(G)-\\lambda I)$。迪尔沃斯数 $\\nabla(G)$ 是在邻域预序 $u\\preceq v\\iff N_G(u)\\subseteq N_G[v]$ 下覆盖顶点集 $V(G)$ 所需的最少链数，其中 $N_G(u)$ 是开邻域，$N_G[v]$ 是闭邻域。\n\n综述的定理 6.4 引述 Lou 与 Lin 的上界：对距离特征值 $\\lambda\\notin\\{-1,-2\\}$，有 $m_G(\\lambda)\\le\\nabla(G)$。刻画在哪些连通余图中，某个这样的特征值能使等号成立，并给出一个成员两两不同构且都达到上界的显式无穷族。",
+          "title": "Manna、Mandal 与 Tura 的开放问题 14.2(ii)：余图距离特征值重数上界的取等情形",
+          "value": "取等刻画说明邻域预序的链覆盖上界何时能在普通距离谱上达到。显式无穷族说明任意大的阶数范围内都能找到达到上界的连通余图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal",
+          "Fernando C. Tura"
+        ],
+        "locator": "Open Problem 14.2(ii), p. 22. See also Theorem 6.4 and §6.1 “Examples and sharpness,” pp. 14–15.",
+        "path": "README.md",
+        "prior_credit": "Lou and Lin (2021) proved the multiplicity bound, quoted as Theorem 6.4. The survey reports a width-two example on nine vertices and three parameter checks where the sharpness construction attributed to Lou and Lin falls short at the specified eigenvalue. The pinned Trureturing result gives a necessary and sufficient join-root criterion and an explicit attaining family of width two and orders 6s−3.",
+        "revision": "73e4375df0eda4165ca86a829a2a933e037ee4ef",
+        "sha256": "43b40e2284c5f341c37b4d40ccf0984953d8715a1b488033099422dbe149e911"
+      },
+      "state": "preparing",
+      "target_digest": "d1c29921c251e422003d62f6e2e3f7a8ce250db7d463224cae32f2d3f5d73df1"
+    }
+  }
 }
