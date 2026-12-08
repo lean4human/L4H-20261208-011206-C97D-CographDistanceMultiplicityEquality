@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Graphs are finite, simple, undirected, and connected. A cograph has no induced path $P_4$ on four vertices. The singleton is included.",
+      "id": "finite-connected-cographs",
+      "lean_fragment": "G.Connected → ¬(pathGraph 4).IsIndContained G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Dilworth number $\\nabla(G)$ is the minimum number of chains covering $V(G)$ in the vicinal preorder $u\\preceq v$ if and only if $N_G(u)\\subseteq N_G[v]$",
+      "id": "distance-and-vicinal-width",
+      "lean_fragment": "exact Nat.find (existsChainCover G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Characterize the connected cographs for which equality holds at some such eigenvalue",
+      "id": "equality-characterization",
+      "lean_fragment": "width G = 1 ∨ (1 < width G ∧ ∃ x, eligible x ∧ joinCriterion G x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "give an explicit infinite family of pairwise nonisomorphic connected cographs attaining the bound.",
+      "id": "explicit-infinite-family",
+      "lean_fragment": "eligible ((s : ℝ) - 2) ∧ multiplicity G ((s : ℝ) - 2) = width G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-73e4375df0eda4165ca86a829a2a933e037ee4ef",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a necessary and sufficient criterion in terms of width and complement components, and specifies an attaining connected cograph of width two at every integer parameter s at least two. Its order is 6s-3.",
+      "credit": "Manna, Mandal and Tura pose both requests in arXiv:2611.06981v1, Open Problem 14.2(ii). Lou and Lin prove the bound cited as Theorem 6.4. The pinned Trureturing theorem CographDistanceMultiplicity.result supplies the characterization and family.",
+      "motivation": "The equality case identifies which connected cographs attain the vicinal chain-cover bound for the ordinary distance spectrum. The explicit family exhibits equality at arbitrarily large orders.",
+      "statement": "For a finite connected cograph $G$, let $D(G)$ be the ordinary shortest-path distance matrix and let $m_G(\\lambda)=\\dim_{\\mathbb R}\\ker(D(G)-\\lambda I)$. The Dilworth number $\\nabla(G)$ is the minimum number of chains covering $V(G)$ in the vicinal preorder $u\\preceq v$ if and only if $N_G(u)\\subseteq N_G[v]$, where $N_G(u)$ and $N_G[v]$ are the open and closed neighborhoods.\n\nLou and Lin’s bound, stated as Theorem 6.4 in the survey, is $m_G(\\lambda)\\le\\nabla(G)$ for distance eigenvalues $\\lambda\\notin\\{-1,-2\\}$. Characterize the connected cographs for which equality holds at some such eigenvalue, and give an explicit infinite family of pairwise nonisomorphic connected cographs attaining the bound.",
+      "title": "Manna–Mandal–Tura Open Problem 14.2(ii) on equality in the cograph distance multiplicity bound"
+    },
+    "zh": {
+      "contribution": "目标用迪尔沃斯数和补图分量给出取等的充要判据。对每个整数 s≥2，目标给出一个阶数为 6s−3、宽度为二的连通余图，并断言 s−2 的距离特征值重数等于宽度。",
+      "credit": "Manna、Mandal 与 Tura 在 arXiv:2611.06981v1 的开放问题 14.2(ii) 中提出两项要求。Lou 与 Lin 证明综述定理 6.4 所引的上界。Trureturing 的固定声明 CographDistanceMultiplicity.result 给出取等刻画与显式族。",
+      "motivation": "取等刻画说明哪些连通余图能在普通距离谱上达到邻域预序链覆盖给出的上界。显式无穷族给出阶数任意大的取等实例。",
+      "statement": "对有限连通余图 $G$，令 $D(G)$ 为普通最短路距离矩阵，令 $m_G(\\lambda)=\\dim_{\\mathbb R}\\ker(D(G)-\\lambda I)$。迪尔沃斯数 $\\nabla(G)$ 是在邻域预序 $u\\preceq v\\iff N_G(u)\\subseteq N_G[v]$ 下覆盖顶点集 $V(G)$ 所需的最少链数，其中 $N_G(u)$ 是开邻域，$N_G[v]$ 是闭邻域。\n\n综述的定理 6.4 引述 Lou 与 Lin 的上界：对距离特征值 $\\lambda\\notin\\{-1,-2\\}$，有 $m_G(\\lambda)\\le\\nabla(G)$。刻画在哪些连通余图中，某个这样的特征值能使等号成立，并给出一个成员两两不同构且都达到上界的显式无穷族。",
+      "title": "Manna、Mandal 与 Tura 的开放问题 14.2(ii)：余图距离特征值重数上界的取等情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-011206-C97D-CographDistanceMultiplicityEquality",
+  "review_scope": {
+    "boundary_cases": "The singleton attains at zero, and real shifts minus one and minus two are excluded throughout. The first family parameter is two, giving a nine-vertex graph.",
+    "correspondence": {
+      "conclusion": "The width-one or complement-component criterion is necessary and sufficient for equality. The explicit clique-join family has width two and attains at s-2. Orders 6s-3 increase strictly and give distinct isomorphism classes.",
+      "correspondence": "The English and Chinese registry readings preserve both requests and the same graph, spectral and order conditions. The frozen formulation turns each request into a precise proposition using a proper induced child in the classifier and explicit graph operations for the family.",
+      "definitions": "Finite simple graphs and induced P4-free connectedness encode the graph class. The ordinary distance matrix uses shortest-path lengths and real kernel dimension. Vicinal width minimizes the number of chains for the open-to-closed neighborhood inclusion preorder.",
+      "hypotheses": "The characterization ranges over every finite connected cograph. In both clauses the shifts are real and exclude minus one and minus two. The chosen family ranges over all natural parameters at least two.",
+      "reviewer": "site-review-4LqiU1Te81FdufHY8IBPlNyVRvNhiES2MMlJXPwEQS4",
+      "scope": "Both requests under Open Problem 14.2(ii) are covered. The uniform spectral gap below minus two in 14.2(i) is a separate question. The survey version poses the two requests, and the pinned Trureturing declaration supplies a complete formal solution.",
+      "source_statement": "I checked the original arXiv:2611.06981v1 PDF, printed pages 14–15 and 22, and the matching HTML anchor. Open Problem 14.2(ii) asks to characterize eligible equality in connected cographs and to give an explicit infinite family attaining Theorem 6.4."
+    },
+    "dependencies": "The frozen target imports Mathlib alone. The fixed Trureturing declaration and normalized-cotree and universal-clique lemmas independently compiled with Lean 4.35.0 and the pinned Mathlib cache.",
+    "domains": "Finite simple undirected connected P4-free graphs, real shortest-path distance eigenspaces, natural chain counts and natural family parameters.",
+    "nonvacuity": "Connectedness forces a nonempty vertex set and hence positive width, so an attaining shift is an actual eigenvalue. The singleton and the explicit family witness the two width branches.",
+    "preparer": "site-publication-73e4375df0eda4165ca86a829a2a933e037ee4ef",
+    "reviewer": "site-review-4LqiU1Te81FdufHY8IBPlNyVRvNhiES2MMlJXPwEQS4",
+    "source_sha256": "43b40e2284c5f341c37b4d40ccf0984953d8715a1b488033099422dbe149e911",
+    "target_digest": "d1c29921c251e422003d62f6e2e3f7a8ce250db7d463224cae32f2d3f5d73df1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "locator": "Open Problem 14.2(ii), p. 22. See also Theorem 6.4 and §6.1 “Examples and sharpness,” pp. 14–15.",
+    "path": "README.md",
+    "prior_credit": "Lou and Lin (2021) proved the multiplicity bound, quoted as Theorem 6.4. The survey reports a width-two example on nine vertices and three parameter checks where the sharpness construction attributed to Lou and Lin falls short at the specified eigenvalue. The pinned Trureturing result gives a necessary and sufficient join-root criterion and an explicit attaining family of width two and orders 6s−3.",
+    "revision": "73e4375df0eda4165ca86a829a2a933e037ee4ef",
+    "sha256": "43b40e2284c5f341c37b4d40ccf0984953d8715a1b488033099422dbe149e911"
+  },
+  "source_digest": "43b40e2284c5f341c37b4d40ccf0984953d8715a1b488033099422dbe149e911",
+  "sources": {
+    "README.md": {
+      "sha256": "43b40e2284c5f341c37b4d40ccf0984953d8715a1b488033099422dbe149e911"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nDefinitions adapted from Trureturing, Apache-2.0.\nSource revision: 5946c2135a8058501e3e5253290a7f766ae1443c.\n-/\n\nopen SimpleGraph\nopen scoped BigOperators\n\nnoncomputable local instance (priority := high) finiteFintype (V : Type) [Finite V] : Fintype V :=\n  Fintype.ofFinite V\n\n/-- Vicinal comparison by inclusion of the open neighborhood in the closed one. -/\ndef CographDistanceSharpness.vicinal {V : Type} (G : SimpleGraph V) (u v : V) : Prop :=\n  G.neighborSet u ⊆ insert v (G.neighborSet v)\n\nopen CographDistanceSharpness in\n/-- A cover by at most `k` chains, assigning each vertex to one chain. -/\ndef CographDistanceSharpness.hasChainCover {V : Type} (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ c : V → Fin k, ∀ u v, c u = c v → vicinal G u v ∨ vicinal G v u\n\nopen CographDistanceSharpness in\nprivate theorem existsChainCover {V : Type} [Finite V] (G : SimpleGraph V) :\n    ∃ k, hasChainCover G k := by\n  classical\n  exact ⟨_, Fintype.equivFin V, fun u v h => by\n    obtain rfl := (Fintype.equivFin V).injective h\n    exact Or.inl fun _ hx => Set.mem_insert_of_mem _ hx⟩\n\nopen CographDistanceSharpness in\n/-- The Dilworth number of the vicinal preorder. -/\nnoncomputable def CographDistanceSharpness.width {V : Type} [Finite V] (G : SimpleGraph V) : ℕ := by\n  classical\n  exact Nat.find (existsChainCover G)\n\nopen Classical in\n/-- Nullity over the reals of the shifted shortest-path distance matrix. -/\nnoncomputable def CographDistanceSharpness.multiplicity {V : Type} [Finite V] (G : SimpleGraph V) (x : ℝ) : ℕ :=\n  let D : Matrix V V ℝ := Matrix.of fun u v => (G.dist u v : ℝ)\n  Module.finrank ℝ (LinearMap.ker ((D - x • (1 : Matrix V V ℝ)).toEuclideanLin))\n\ndef CographDistanceSharpness.eligible (x : ℝ) : Prop :=\n  x ≠ -1 ∧ x ≠ -2\n\nopen Classical in\n/-- The matrix on a child of the join root, with `J` the all-ones matrix. -/\nnoncomputable def CographDistanceSharpness.childOperator {V : Type} [Finite V] (H : SimpleGraph V) (x : ℝ) :\n    EuclideanSpace ℝ V →ₗ[ℝ] EuclideanSpace ℝ V :=\n  let J : Matrix V V ℝ := Matrix.of fun _ _ => 1\n  ((2 - (1 : ℝ)) • J - (x + 2) • (1 : Matrix V V ℝ) - H.adjMatrix ℝ).toEuclideanLin\n\nopen Classical CographDistanceSharpness in\n/-- In the complement, exactly one component has more than one vertex.\nLet `H` be the graph induced by its support and `l` the number of singleton\ncomponents. The shifted child matrix has nullity one below the width of\n`H`, and the coordinate sum of any solution with all-ones right-hand side\nsatisfies the scalar equation at the join root. -/\ndef CographDistanceSharpness.joinCriterion {V : Type} [Finite V] (G : SimpleGraph V) (x : ℝ) : Prop :=\n  let nontrivialParts := (Finset.univ : Finset Gᶜ.ConnectedComponent).filter\n    fun C => Nontrivial C.supp\n  let l := (Finset.univ \\ nontrivialParts).card\n  ∃ C : Gᶜ.ConnectedComponent, nontrivialParts = {C} ∧ 0 < l ∧\n    let H := G.induce C.supp\n    let B := childOperator H x\n    let e : EuclideanSpace ℝ C.supp := WithLp.toLp 2 fun _ => 1\n    Module.finrank ℝ (LinearMap.ker B) + 1 = width H ∧\n      ∃ g : ℝ, (∃ y, B y = e) ∧ (∀ y, B y = e → ∑ v, y v = g) ∧\n        1 + g - (l : ℝ) / (x + 1) = 0\n\nabbrev CographDistanceSharpness.FamilyVertex (s : ℕ) := Fin (3 * (s - 1)) ⊕ ((Fin s ⊕ Fin s) ⊕ Fin s)\n\nopen CographDistanceSharpness in\n/-- The join of a clique of size `3 * (s - 1)` with the disjoint union of\n`K_{s,s}` and `s` isolated vertices. -/\ndef CographDistanceSharpness.familyGraph (s : ℕ) : SimpleGraph (FamilyVertex s) :=\n  (((⊤ : SimpleGraph (Fin (3 * (s - 1))))ᶜ).sum\n    (((completeBipartiteGraph (Fin s) (Fin s)).sum (⊥ : SimpleGraph (Fin s)))ᶜ))ᶜ\n\nopen CographDistanceSharpness in\n/-- Open Problem 14.2(ii), expressed as a characterization and an explicit\nfamily whose strictly increasing orders are given by the displayed formula. -/\ndef wishpool_target_prop : Prop :=\n  (∀ {V : Type} [Finite V] {G : SimpleGraph V},\n    G.Connected → ¬(pathGraph 4).IsIndContained G →\n      ((∃ x, eligible x ∧ multiplicity G x = width G) ↔\n        width G = 1 ∨ (1 < width G ∧ ∃ x, eligible x ∧ joinCriterion G x))) ∧\n  (∀ s : ℕ, 2 ≤ s →\n    Nat.card (FamilyVertex s) = 6 * s - 3 ∧\n    let G := familyGraph s\n    G.Connected ∧ ¬(pathGraph 4).IsIndContained G ∧ width G = 2 ∧\n      eligible ((s : ℝ) - 2) ∧ multiplicity G ((s : ℝ) - 2) = width G)\n",
+    "state": "preparing",
+    "target_digest": "d1c29921c251e422003d62f6e2e3f7a8ce250db7d463224cae32f2d3f5d73df1"
+  },
+  "target_id": "proposition"
+}

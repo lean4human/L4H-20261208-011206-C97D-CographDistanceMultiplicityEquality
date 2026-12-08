@@ -24,6 +24,30 @@
           "value": "取等刻画说明邻域预序的链覆盖上界何时能在普通距离谱上达到。显式无穷族说明任意大的阶数范围内都能找到达到上界的连通余图。"
         }
       },
+      "review": {
+        "boundary_cases": "The singleton attains at zero, and real shifts minus one and minus two are excluded throughout. The first family parameter is two, giving a nine-vertex graph.",
+        "correspondence": {
+          "conclusion": "The width-one or complement-component criterion is necessary and sufficient for equality. The explicit clique-join family has width two and attains at s-2. Orders 6s-3 increase strictly and give distinct isomorphism classes.",
+          "correspondence": "The English and Chinese registry readings preserve both requests and the same graph, spectral and order conditions. The frozen formulation turns each request into a precise proposition using a proper induced child in the classifier and explicit graph operations for the family.",
+          "definitions": "Finite simple graphs and induced P4-free connectedness encode the graph class. The ordinary distance matrix uses shortest-path lengths and real kernel dimension. Vicinal width minimizes the number of chains for the open-to-closed neighborhood inclusion preorder.",
+          "hypotheses": "The characterization ranges over every finite connected cograph. In both clauses the shifts are real and exclude minus one and minus two. The chosen family ranges over all natural parameters at least two.",
+          "reviewer": "site-review-4LqiU1Te81FdufHY8IBPlNyVRvNhiES2MMlJXPwEQS4",
+          "scope": "Both requests under Open Problem 14.2(ii) are covered. The uniform spectral gap below minus two in 14.2(i) is a separate question. The survey version poses the two requests, and the pinned Trureturing declaration supplies a complete formal solution.",
+          "source_statement": "I checked the original arXiv:2611.06981v1 PDF, printed pages 14–15 and 22, and the matching HTML anchor. Open Problem 14.2(ii) asks to characterize eligible equality in connected cographs and to give an explicit infinite family attaining Theorem 6.4."
+        },
+        "dependencies": "The frozen target imports Mathlib alone. The fixed Trureturing declaration and normalized-cotree and universal-clique lemmas independently compiled with Lean 4.35.0 and the pinned Mathlib cache.",
+        "domains": "Finite simple undirected connected P4-free graphs, real shortest-path distance eigenspaces, natural chain counts and natural family parameters.",
+        "evidence": {
+          "audit_sha256": "6f8b08dc7a962c83f4207555266f850fec8aeb640bcbe221d259e92d34e29ea0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d27dd0f820516c14ac2fd7cd49747b54b5c924308e58ea2b6555dcf7b8984adc"
+        },
+        "nonvacuity": "Connectedness forces a nonempty vertex set and hence positive width, so an attaining shift is an actual eigenvalue. The singleton and the explicit family witness the two width branches.",
+        "preparer": "site-publication-73e4375df0eda4165ca86a829a2a933e037ee4ef",
+        "reviewer": "site-review-4LqiU1Te81FdufHY8IBPlNyVRvNhiES2MMlJXPwEQS4",
+        "source_sha256": "43b40e2284c5f341c37b4d40ccf0984953d8715a1b488033099422dbe149e911",
+        "target_digest": "d1c29921c251e422003d62f6e2e3f7a8ce250db7d463224cae32f2d3f5d73df1"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -36,7 +60,7 @@
         "revision": "73e4375df0eda4165ca86a829a2a933e037ee4ef",
         "sha256": "43b40e2284c5f341c37b4d40ccf0984953d8715a1b488033099422dbe149e911"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d1c29921c251e422003d62f6e2e3f7a8ce250db7d463224cae32f2d3f5d73df1"
     }
   }

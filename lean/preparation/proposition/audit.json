@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectedness supplies nonemptiness and permits the one-vertex graph. Complete graphs and connected cographs of diameter two are both included.",
+      "clause": "finite-connected-cographs",
+      "conclusion": "The domain of the characterization agrees with the finite connected cographs asked about on printed page 22.",
+      "definitions": "Mathlib SimpleGraph encodes an undirected loopless graph, and IsIndContained tests induced path containment, including preservation of nonedges.",
+      "dependencies": "The frozen file uses Mathlib SimpleGraph, Finite, native Connected and native induced containment.",
+      "hypotheses": "Both actual connectedness and exclusion of the induced four-vertex path are required. Section 1.1 of the paper identifies this exclusion with cographs.",
+      "nonvacuity": "The one-vertex graph and the complete graph on two vertices already realize the stated domain.",
+      "quantifiers": "The classification quantifies over every finite vertex type and every simple graph on that type.",
+      "scope_and_credit": "Sections 1.1 and 2 and Open Problem 14.2(ii) of Manna, Mandal and Tura establish the intended graph domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance matrix has a zero diagonal. For a singleton the width is one and the distance eigenspace at zero has dimension one.",
+      "clause": "distance-and-vicinal-width",
+      "conclusion": "The target tests ordinary distance eigenspace multiplicity against exactly the vicinal Dilworth number described in the paper.",
+      "definitions": "Vicinal compares an open neighborhood with the other closed neighborhood. A cover by chains yields an assignment by picking one containing chain per vertex. Conversely, the fibers of a valid assignment are chains. Natural minimization gives the same least cover size. The multiplicity is the real kernel dimension of D(G) minus the shifted identity, with D formed by native graph shortest-path distances.",
+      "dependencies": "Mathlib supplies shortest-path distances, real matrices, linear kernel dimension and finite types. Symmetry of the ordinary distance matrix identifies geometric and algebraic multiplicity.",
+      "hypotheses": "A finite connected graph supplies finite distances, a finite chain cover and a nonempty vertex set. The equality test excludes the two real shifts minus one and minus two.",
+      "nonvacuity": "A nonempty graph has positive width, so equality implies positive nullity and the existence of an eigenvector at the chosen shift.",
+      "quantifiers": "Every vertex is assigned a chain index and every pair assigned the same index must be comparable. The shift ranges over the reals.",
+      "scope_and_credit": "The survey defines the ordinary distance matrix in Section 2 and the Dilworth number in Sections 3.7 and 6.1. Lou and Lin are credited for the bound stated as Theorem 6.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width one includes the singleton with eigenvalue zero. The real denominator x+1 is nonzero, and the test explicitly permits a singular child operator with solvable all-ones right-hand side.",
+      "clause": "equality-characterization",
+      "conclusion": "The two alternatives give necessary and sufficient conditions for attainment. The greater-width alternative uses adjacency and linear equations on a proper induced child, with root leaves counted by singleton complement components.",
+      "definitions": "Above width one, the complement has one nonsingleton component, inducing H in G, and a positive number l of singleton components. For the same shift x, the child operator is B = J - (x+2)I - A(H). Its nullity plus one equals width H. By = 1 is solvable, and all solutions have the same coordinate sum g satisfying 1 + g - l/(x+1) = 0.",
+      "dependencies": "The frozen statement uses Mathlib and complement components. The pinned proof bridges to the normalized cotree criterion at each eligible shift. Upstream guard polynomials also provide a finite candidate set; the frozen existential criterion retains the equivalent characterization.",
+      "hypotheses": "The equivalence assumes finite, connected and induced-P4-free input. The real shift excludes minus one and minus two, and the complement-component test is used when the width exceeds one.",
+      "nonvacuity": "Complete graphs meet the width-one alternative. The explicit family beginning at parameter two meets the wider alternative at its eligible shift.",
+      "quantifiers": "For every finite connected cograph, the existence of an eligible attaining real shift is equivalent to the stated width and complement-component alternatives.",
+      "scope_and_credit": "This is the first request in Open Problem 14.2(ii). Trureturing, commit 5946c2135a8058501e3e5253290a7f766ae1443c, gives the characterization in CographDistanceMultiplicity.result and its per-shift dependencies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s = 2 the construction gives nine vertices, width two and multiplicity two at zero. No upper limit is placed on s.",
+      "clause": "explicit-infinite-family",
+      "conclusion": "Each graph is a connected cograph of width two and attains multiplicity two at s-2. Its order 6s-3 is strictly increasing for s at least two, hence the family is infinite modulo isomorphism.",
+      "definitions": "The graph is the join of a clique of size 3(s-1) with the disjoint union of K(s,s) and s isolated vertices. Complement of a disjoint sum of complements implements the join.",
+      "dependencies": "The target uses native finite disjoint sums, graph complement and the complete bipartite graph. The pinned proof applies the explicit universal-clique family calculation and identifies its shifted kernel with ordinary distance multiplicity.",
+      "hypotheses": "The lower threshold s at least two makes each block nonempty and the real shift s-2 eligible.",
+      "nonvacuity": "There is a member for each s at least two, beginning at s = 2 and s = 3 with orders nine and fifteen.",
+      "quantifiers": "For every natural s at least two, the explicit graph has the stated order, connectedness, induced-path exclusion, width and multiplicity.",
+      "scope_and_credit": "This is the second request in 14.2(ii). Section 6.1 records known examples and limitations of a prior construction at the tested parameters. The fixed Trureturing result proves this family for every stated parameter.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d27dd0f820516c14ac2fd7cd49747b54b5c924308e58ea2b6555dcf7b8984adc",
+  "repository": "lean4human/L4H-20261208-011206-C97D-CographDistanceMultiplicityEquality",
+  "reviewer_operation": "site-review-4LqiU1Te81FdufHY8IBPlNyVRvNhiES2MMlJXPwEQS4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the original versioned PDF and verified its HTML anchor, the graph and distance definitions, the vicinal chain-cover definition, Theorem 6.4 and its sharpness discussion, and the full 14.2(ii) sentence. The frozen English and Chinese readings preserve the common domain, ordinary distance multiplicity, both excluded shifts, and both requests. The first conjunct ranges over all finite connected P4-free graphs and gives a necessary and sufficient criterion at an eligible real shift. Width is positive so equality entails an eigenvalue. The second conjunct explicitly constructs attaining graphs for every s ≥ 2 with orders 6s−3. Strict increase supplies pairwise nonisomorphism. The uniform gap question is 14.2(i), and belongs to a distinct catalog entry. Both affirmative solution clauses are proved by the pinned Trureturing result with the per-shift complement-component bridge.",
+  "source_digest": "43b40e2284c5f341c37b4d40ccf0984953d8715a1b488033099422dbe149e911",
+  "target_id": "proposition"
+}
